@@ -2,7 +2,7 @@ Start with a shiny new upstream devstack.
 
 Then checkout solutions in your edx-platform repo.
 
-Next, nuke and rebuild the Python dependencies
+Next, clear and rebuild the Python dependencies
 
 As vagrant user:
 ```
