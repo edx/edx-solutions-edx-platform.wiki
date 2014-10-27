@@ -51,7 +51,7 @@ The only way to reliably create new users is manually via the lms, so **do not o
 
 Start a new shell with `vagrant ssh` and change to the forum user with `sudo su forum`. Check out the [solutions comment service][solutions-comment], run `bundle install` and then `ruby app.rb -p 18080`. We need to leave this running so that the user will be registered with the comment service when it is created in the LMS.
 
-Back in the other shell, go ahead and run the LMS. Register a user named `staff`. Once you have done so, an 'email' will be printed to your console. Follow the link to activate the user. Once activated, assign superuser privileges via sqlite with:
+**Back in the other shell**, go ahead and run the LMS with `paver devstack lms`. Register a user named `staff`. Once you have done so, an 'email' will be printed to your console. Follow the link to activate the user. Once activated, assign superuser privileges via sqlite with:
 
     sqlite3 edxapp.db <<<'update auth_user set is_superuser=1, is_staff=1 where username="staff";'
 
