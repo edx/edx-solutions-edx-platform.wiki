@@ -1,5 +1,7 @@
 Welcome to the edx-platform wiki!
 
+**[Solutions Devstack Installation Guide](Setting-up-the-solutions-devstack)**
+
 * [[Sites powered by Open edX]]
 * [[List of XBlocks]]
 * [[List of Open edX service providers]]
