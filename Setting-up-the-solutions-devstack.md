@@ -2,9 +2,7 @@ Start with a shiny new upstream devstack.
 
 Then checkout solutions in your edx-platform repo.
 
-Next, clear and rebuild the Python dependencies
-
-As vagrant user:
+Next, clear and rebuild the Python dependencies. To do this: as the vagrant user, run:
 ```
 sudo /edx/bin/update configuration release
 sudo virtualenv --clear /edx/app/edxapp/venvs/edxapp
