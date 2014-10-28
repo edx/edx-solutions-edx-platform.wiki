@@ -4,12 +4,17 @@ Then checkout solutions in your edx-platform repo.
 
 Next, clear and rebuild the Python dependencies. To do this: as the vagrant user, run:
 ```
-sudo chown edxapp. /edx/app/edxapp/.npmrc
 sudo virtualenv --clear /edx/app/edxapp/venvs/edxapp
 sudo chown edxapp:edxapp -R /edx/app/edxapp/venvs/edxapp
 sudo su edxapp	#make sure prompt reads ~/edx-platform
 pip install -r requirements/edx/paver.txt
 pip install python-memcached==1.48  # Until edx-solutions/edx-platform#152 is closed
+# This will fail the first time.
+paver install_prereqs
+exit
+# Do this to fix it.
+sudo chown edxapp. /edx/app/edxapp/.npmrc
+sudo su edxapp
 paver install_prereqs
 pip install -r requirements/edx/custom.txt
 ```
