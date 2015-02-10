@@ -8,16 +8,11 @@ sudo virtualenv --clear /edx/app/edxapp/venvs/edxapp
 sudo chown edxapp:edxapp -R /edx/app/edxapp/venvs/edxapp
 sudo su edxapp	#make sure prompt reads ~/edx-platform
 pip install -r requirements/edx/paver.txt
-pip install python-memcached==1.48  # Until edx-solutions/edx-platform#152 is closed
 unset NO_PREREQ_INSTALL
-# This will fail the first time.
-paver install_prereqs
-exit
-# Do this to fix it.
-sudo chown edxapp. /edx/app/edxapp/.npmrc
-sudo su edxapp
 paver install_prereqs
 pip install -r requirements/edx/custom.txt
+# Clear out any existing precompiled Python files.
+find . -name '*.pyc' -print -delete
 ```
 
 Finally give the same treatment to the db. The correct way to do this would involve
