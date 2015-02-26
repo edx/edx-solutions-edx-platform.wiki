@@ -61,6 +61,17 @@ Yet another alternative would be to switch to SQLite. However, tests will still 
     }
 ```
 
+We also have to turn on some features in the lms.env.json file before re-generating the database. Add to the FEATURES section of the lms.env.json file:
+
+```
+        "API": true,
+        "MARK_PROGRESS_ON_GRADING_EVENT": true,
+        "SIGNAL_ON_SCORE_CHANGED": true,
+        "STUDENT_GRADEBOOK": true,
+        "STUDENT_PROGRESS": true,
+        "ORGANIZATIONS_APP": true,
+        "PROJECTS_APP": true,
+```
 Finally, run `paver update_db --settings=devstack` to populate your choice of database with initial data and tables.
 
 The only way to reliably create new users is manually via the lms, so **do not opt to create a superuser when you are asked**. We will create one later.
