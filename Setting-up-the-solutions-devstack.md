@@ -76,3 +76,9 @@ Start a new shell with `vagrant ssh` and change to the forum user with `sudo su 
     mysql -uedxapp001 -ppassword edxapp -e 'UPDATE auth_user set is_superuser=1, is_staff=1 WHERE username="staff";'
     
 [solutions-comment]: https://github.com/edx-solutions/cs_comments_service
+
+After all of these steps, you may want to run all unit tests to verify the integrity of the runtime environment:
+
+```
+paver test_python
+```
