@@ -11,7 +11,7 @@ git checkout origin/master
 ```
 
 
-Next, clear and rebuild the Python dependencies. To do this: as the vagrant user, run:
+Next, ```vagrant ssh`` into the Vagrant box, then we have to clear and rebuild the Python dependencies. To do this: as the vagrant user, run:
 ```
 sudo virtualenv --clear /edx/app/edxapp/venvs/edxapp
 sudo chown edxapp:edxapp -R /edx/app/edxapp/venvs/edxapp
