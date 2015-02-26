@@ -1,6 +1,14 @@
 Start with a shiny new upstream devstack via instructions at: [Configuration repo wiki](https://github.com/edx/configuration/wiki/edX-Developer-Stack)
 
-Then checkout solutions in your edx-platform repo.
+Then checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform:
+
+```
+git remote add solutions https://github.com/edx-solutions/edx-platform.git
+git remote rename origin upstream
+git remote rename solutions origin
+git checkout origin/master
+```
+
 
 Next, clear and rebuild the Python dependencies. To do this: as the vagrant user, run:
 ```
