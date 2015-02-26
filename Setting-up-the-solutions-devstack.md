@@ -1,4 +1,4 @@
-Start with a shiny new upstream devstack.
+Start with a shiny new upstream devstack via instructions at: [Configuration repo wiki](https://github.com/edx/configuration/wiki/edX-Developer-Stack)
 
 Then checkout solutions in your edx-platform repo.
 
