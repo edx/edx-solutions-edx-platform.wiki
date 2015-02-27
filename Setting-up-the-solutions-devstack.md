@@ -72,6 +72,12 @@ We also have to turn on some features in the lms.env.json file before re-generat
         "ORGANIZATIONS_APP": true,
         "PROJECTS_APP": true,
 ```
+
+Also, as the first entry in the lms.env.json diction, add:
+
+```
+"ADDL_INSTALLED_APPS": ["progress", "organizations"],
+```
 Finally, run `paver update_db --settings=devstack` to populate your choice of database with initial data and tables.
 
 The only way to reliably create new users is manually via the lms, so **do not opt to create a superuser when you are asked**. We will create one later.
