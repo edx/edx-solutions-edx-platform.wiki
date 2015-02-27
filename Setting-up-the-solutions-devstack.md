@@ -7,6 +7,7 @@ cd ~/devstack/edx-platform (for example, in case your Devstack is built in ~/dev
 git remote add solutions https://github.com/edx-solutions/edx-platform.git
 git remote rename origin upstream
 git remote rename solutions origin
+git fetch origin
 git checkout origin/master
 ```
 
