@@ -90,6 +90,7 @@ cd ~/devstack/cs_comments_service(for example, in case your Devstack is built in
 git remote add solutions https://github.com/edx-solutions/cs_comments_service.git
 git remote rename origin upstream
 git remote rename solutions origin
+git fetch origin
 git checkout origin/master
 ```
 
