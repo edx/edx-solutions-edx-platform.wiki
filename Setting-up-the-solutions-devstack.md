@@ -82,7 +82,17 @@ Finally, run `paver update_db --settings=devstack` to populate your choice of da
 
 The only way to reliably create new users is manually via the lms, so **do not opt to create a superuser when you are asked**. We will create one later.
 
-Start a new shell with `vagrant ssh` and change to the forum user with `sudo su forum`. Check out the [solutions comment service][solutions-comment], run `bundle install` and then `ruby app.rb -p 18080`. We need to leave this running so that the user will be registered with the comment service when it is created in the LMS.
+We also use a forked version of the cs_comment_client repo, to use that, in your host:
+
+```
+cd ~/devstack/cs_comments_service(for example, in case your Devstack is built in ~/devstack, otherwise, change this path)
+git remote add solutions https://github.com/edx-solutions/cs_comments_service.git
+git remote rename origin upstream
+git remote rename solutions origin
+git checkout origin/master
+```
+
+Start a new shell with `vagrant ssh` and change to the forum user with `sudo su forum`. Run `bundle install` and then `ruby app.rb -p 18080`. We need to leave this running so that the user will be registered with the comment service when it is created in the LMS.
 
 **Back in the other shell**, go ahead and run the LMS with `paver devstack lms`. Register a user named `staff`. Once you have done so, an 'email' will be printed to your console. Follow the link to activate the user. Once activated, assign superuser privileges via sqlite with:
 
