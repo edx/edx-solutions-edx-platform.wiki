@@ -1,4 +1,10 @@
-Start with a shiny new upstream devstack via instructions at: [Configuration repo wiki](https://github.com/edx/configuration/wiki/edX-Developer-Stack)
+Follow the basic devstack instructions at the [Configuration repo wiki](https://github.com/edx/configuration/wiki/edX-Developer-Stack) with the following exception:
+
+When running `vagrant up`, instead run:
+
+    OPENEDX_RELEASE="named-release/birch" vagrant up
+
+...to make sure you're building on top of the birch release, which the solution's devstack is based on.
 
 Then checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform. To do so, on your host, change directories to where devstack checked out edx/edx-platform.
 
