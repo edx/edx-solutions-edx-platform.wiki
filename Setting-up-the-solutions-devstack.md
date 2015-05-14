@@ -52,13 +52,10 @@ Also, as the first entry in the lms.env.json diction, add:
 "ADDL_INSTALLED_APPS": ["progress", "organizations"],
 ```
 
-We will have a few bogus migrations left over that we'll need to work around, and some db cleanup to do as well as a few migrations of our own:
+We will now need to update the DB to include these applications and the custom fields we've added to other apps:
 
 ```
-./manage.py lms dbshell --settings=devstack
-delete from south_migrationhistory where app_name in ('util', 'mobile_api');
-exit
-./manage.py lms migrate --settings=devstack --delete-ghost-migrations --merge && ./manage.py cms migrate --settings=devstack --delete-ghost-migrations
+paver update_db --settings=devstack
 ```
 
 We also use a forked version of the cs_comment_client repo. To use that, in your host:
