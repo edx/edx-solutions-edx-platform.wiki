@@ -9,7 +9,7 @@ When running `vagrant up`, instead run:
 Then checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform. To do so, on your host, change directories to where devstack checked out edx/edx-platform.
 
 ```
-cd ~/devstack/edx-platform (for example, in case your Devstack is built in ~/devstack, otherwise, change this path)
+cd ~/devstack/edx-platform  # for example, in case your Devstack is built in ~/devstack, otherwise, change this path
 git remote add solutions https://github.com/edx-solutions/edx-platform.git
 git remote rename origin upstream
 git remote rename solutions origin
@@ -18,7 +18,7 @@ git checkout origin/master
 ```
 
 
-Next, ```vagrant ssh`` into the Vagrant box, then we have to update the Python dependencies. As the vagrant user, run:
+Next, `vagrant ssh` into the Vagrant box, then we have to update the Python dependencies. As the vagrant user, run:
 ```
 sudo su edxapp	#make sure prompt reads ~/edx-platform
 unset NO_PREREQ_INSTALL
