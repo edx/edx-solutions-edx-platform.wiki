@@ -6,9 +6,22 @@ Follow the instructions about prerequisites at the [Configuration repo wiki](htt
     vagrant plugin install vagrant-vbguest
     OPENEDX_RELEASE="named-release/birch" vagrant up
 
-...to make sure you're building on top of the birch release, which the solution's devstack is based on. **NOTE: There appears to currently be a bug with Birch devstack provisioning that requires you to shut down the box, boot into Single User Mode using the VM, install OpenSSH server, and change the Vagrant user's password to something you can remember before shutting it down, running `vagrant up` again, then `vagrant ssh` to input the password in order to get in. This will cause the proper key exchange and you won't have to use the password after that.**
+...to make sure you're building on top of the birch release, which the solution's devstack is based on. **NOTE: There appears to currently be a bug with Birch devstack provisioning that prevents the SSH key exchange from sticking. Here's how to fix it:**
 
-Then checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
+1. Shut down the Vagrant box with `vagrant halt --force`, since it won't be able to ssh in to halt it cleanly.
+2. Start the Vagrant box via the Virtualbox UI.
+3. As the machine is booting, hold down the shift key to get the boot menu
+4. Select Ubuntu's recovery mode.
+5. Select the option to use the root shell.
+6. Remount to read-write mode with `mount -o remount,rw /`
+7. Install OpenSSH with `apt-get install openssh-server`
+8. Give the Vagrant user a password with `passwd vagrant`
+9. Shutdown the vm with `shutdown -h now`. This may take a minute or two, the box will try to go back to the menu but it will halt a little while after.
+10. Start the VM again via the Virtualbox and log in as the Vagrant user. Then shutdown the machine again.
+10. In the configuration section of the Vagrant, add the line `config.ssh.password = 'passwordhere'` where `passwordhere` is the password you created for the Vagrant user.
+11. Use `vagrant up` to start the VM. You should now be able to `vagrant ssh` in. This will perform a key swap, so you should be able to remove password authentication now, if you wish.
+
+Next, we will checkout solutions in our edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
 
 ```
 cd ~/solutions/edx-platform  # for example, in case your Devstack is built in ~/devstack, otherwise, change this path
