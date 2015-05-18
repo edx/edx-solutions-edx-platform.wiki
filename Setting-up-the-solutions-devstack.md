@@ -4,7 +4,7 @@ Follow the instructions about prerequisites at the [Configuration repo wiki](htt
     cd solutions
     curl -L https://raw.githubusercontent.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
     vagrant plugin install vagrant-vbguest
-    OPENEDX_RELEASE="named-release/birch" vagrant up vagrant up
+    OPENEDX_RELEASE="named-release/birch" vagrant up
 
 ...to make sure you're building on top of the birch release, which the solution's devstack is based on. **NOTE: There appears to currently be a bug with Birch devstack provisioning that requires you to shut down the box, boot into Single User Mode using the VM, install OpenSSH server, and change the Vagrant user's password to something you can remember before shutting it down, running `vagrant up` again, then `vagrant ssh` to input the password in order to get in. This will cause the proper key exchange and you won't have to use the password after that.**
 
