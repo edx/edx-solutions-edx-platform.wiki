@@ -24,11 +24,9 @@ Next, `vagrant ssh` into the Vagrant box, then we have to update the Python depe
 ```
 sudo su edxapp	#make sure prompt reads ~/edx-platform
 unset NO_PREREQ_INSTALL
-# Clear out any existing precompiled Python files.
-find . -name '*.pyc' -print -delete
-paver install_prereqs
 # Clean out all files which aren't tracked by git, like old precompiled python files and some generated CSS.
 git clean -fx
+paver install_prereqs
 ```
 
 We also have to turn on some features in the lms.env.json file before re-generating the database. Add to the FEATURES section of the lms.env.json file:
