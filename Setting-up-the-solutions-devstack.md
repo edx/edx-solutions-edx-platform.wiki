@@ -7,11 +7,11 @@ Follow the instructions about prerequisites at the [Configuration repo wiki](htt
 
 Next, edit the `Vagrantfile` and change this line:
 
-    OPENEDX_RELEASE=$1
+    rel = ENV['OPENEDX_RELEASE']
 
 ...to:
 
-    OPENEDX_RELEASE="named-release/birch"
+    rel = "named-release/birch"
 
 and save. Finally, run:
 
@@ -43,7 +43,7 @@ paver install_prereqs
 We also have to turn on some features in the lms.env.json file before re-generating the database. As the first entry in the lms.env.json object, add:
 
 ```
-"ADDL_INSTALLED_APPS": ["progress", "organizations"],
+    "ADDL_INSTALLED_APPS": ["progress", "organizations"],
 ```
 
 Then, add to the FEATURES section of the lms.env.json file:
@@ -61,7 +61,7 @@ Then, add to the FEATURES section of the lms.env.json file:
 We will now need to update the DB to include these applications and the custom fields we've added to other apps:
 
 ```
-paver update_db --settings=devstack
+./manage.py lms migrate --settings=devstack --merge && ./manage.py cms migrate --settings=devstack --merge
 ```
 
 We also use a forked version of the cs_comment_client repo. To use that, in your host:
