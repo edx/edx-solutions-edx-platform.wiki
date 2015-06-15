@@ -67,7 +67,7 @@ We will now need to update the DB to include these applications and the custom f
 We also use a forked version of the cs_comment_client repo. To use that, in your host:
 
 ```
-cd ~/devstack/cs_comments_service # For example, in case your Devstack is built in ~/devstack, otherwise, change this path
+cd ~/solutions/cs_comments_service # For example, in case your Devstack is built in ~/devstack, otherwise, change this path
 git remote add solutions https://github.com/edx-solutions/cs_comments_service.git
 git remote rename origin upstream
 git remote rename solutions origin
