@@ -11,7 +11,7 @@ Next, edit the `Vagrantfile` and change this line:
 
 ...to:
 
-    rel = "named-release/birch.2"
+    rel = "named-release/cypress"
 
 and save. Finally, run:
 
