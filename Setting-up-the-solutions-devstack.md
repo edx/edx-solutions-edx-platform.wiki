@@ -17,7 +17,7 @@ and save. Finally, run:
 
     vagrant up
 
-...to make sure you're building on top of the birch release, which the solution's devstack is based on, and to make sure vagrant knows what settings to load each time it runs.
+...to make sure you're building on top of the cypress release, which the solution's devstack is based on, and to make sure vagrant knows what settings to load each time it runs.
 
 Next, checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
 
