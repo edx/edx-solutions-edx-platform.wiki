@@ -56,6 +56,7 @@ Then, add to the FEATURES section of the lms.env.json file:
         "STUDENT_PROGRESS": true,
         "ORGANIZATIONS_APP": true,
         "PROJECTS_APP": true,
+        "ENABLE_XBLOCK_VIEW_ENDPOINT": true,
 ```
 
 We will now need to update the DB to include these applications and the custom fields we've added to other apps:
