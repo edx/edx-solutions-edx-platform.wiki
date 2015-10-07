@@ -59,6 +59,69 @@ Then, add to the FEATURES section of the lms.env.json file:
         "ENABLE_XBLOCK_VIEW_ENDPOINT": true,
 ```
 
+Next, replace the ``MODULESTORE`` entry in lms.auth.json and cms.auth.json with:
+
+``
+    "MODULESTORE": {
+        "default": {
+            "ENGINE": "xmodule.modulestore.mixed.MixedModuleStore", 
+            "OPTIONS": {
+                "mappings": {}, 
+                "stores": [
+                    {
+                        "DOC_STORE_CONFIG": {
+                            "collection": "modulestore", 
+                            "db": "edxapp", 
+                            "host": [
+                                "localhost"
+                            ], 
+                            "password": "password", 
+                            "port": 27017, 
+                            "user": "edxapp"
+                        }, 
+                        "ENGINE": "xmodule.modulestore.mongo.DraftMongoModuleStore", 
+                        "NAME": "draft", 
+                        "OPTIONS": {
+                            "default_class": "xmodule.hidden_module.HiddenDescriptor", 
+                            "fs_root": "/edx/var/edxapp/data", 
+                            "render_template": "edxmako.shortcuts.render_to_string"
+                        }
+                    }, 
+                    {
+                        "ENGINE": "xmodule.modulestore.xml.XMLModuleStore", 
+                        "NAME": "xml", 
+                        "OPTIONS": {
+                            "data_dir": "/edx/var/edxapp/data", 
+                            "default_class": "xmodule.hidden_module.HiddenDescriptor"
+                        }
+                    }, 
+                    {
+                        "DOC_STORE_CONFIG": {
+                            "collection": "modulestore", 
+                            "db": "edxapp", 
+                            "host": [
+                                "localhost"
+                            ], 
+                            "password": "password", 
+                            "port": 27017, 
+                            "user": "edxapp"
+                        }, 
+                        "ENGINE": "xmodule.modulestore.split_mongo.split_draft.DraftVersioningModuleStore", 
+                        "NAME": "split", 
+                        "OPTIONS": {
+                            "default_class": "xmodule.hidden_module.HiddenDescriptor", 
+                            "fs_root": "/edx/var/edxapp/data", 
+                            "render_template": "edxmako.shortcuts.render_to_string"
+                        }
+                    }
+                ]
+            }
+        }
+    }, 
+``
+
+...as currently the solutions platform is not tested with Split and is known to have trouble with it.
+
 We will now need to update the DB to include these applications and the custom fields we've added to other apps:
 
 ```
