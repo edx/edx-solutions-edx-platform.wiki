@@ -61,7 +61,7 @@ Then, add to the FEATURES section of the lms.env.json file:
 
 Next, replace the ``MODULESTORE`` entry in lms.auth.json and cms.auth.json with:
 
-``
+```
     "MODULESTORE": {
         "default": {
             "ENGINE": "xmodule.modulestore.mixed.MixedModuleStore", 
@@ -118,7 +118,7 @@ Next, replace the ``MODULESTORE`` entry in lms.auth.json and cms.auth.json with:
             }
         }
     }, 
-``
+```
 
 ...as currently the solutions platform is not tested with Split and is known to have trouble with it.
 
