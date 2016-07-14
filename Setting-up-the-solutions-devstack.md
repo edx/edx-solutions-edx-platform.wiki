@@ -40,13 +40,7 @@ git clean -fx
 paver install_prereqs
 ```
 
-We also have to turn on some features in the lms.env.json file before re-generating the database. As the first entry in the lms.env.json object, add:
-
-```
-    "ADDL_INSTALLED_APPS": ["progress", "organizations"],
-```
-
-Then, add to the FEATURES section of the lms.env.json file:
+We also have to turn on some features in the lms.env.json file before re-generating the database
 
 ```
         "API": true,
