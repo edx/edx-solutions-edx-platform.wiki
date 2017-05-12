@@ -6,14 +6,14 @@ Follow the instructions about prerequisites at the [Installing Open edX Devstack
 * When instructed to set `$OPENEDX_RELEASE` variable, set it to `open-release/eucalyptus.master` instead. At the moment of writing readthedocs uses more conservative `open-release/eucalyptus.1`, but they shouldn't differ dramatically; although this certainly will change in the future, where docs are updated to Ficus and next "tree" releases.
 * When creating a base directory (`mkdir devstack`) you might want to give it a different name, i.e. `solutions`
 
-Run the `bash install_stack.sh devstack` and wait for it to complete - should take more than an hour. In case of any errors, at this step, try the following, in order:
+Run the `bash install_stack.sh devstack` and wait for it to complete - it should take more than an hour. In case of any errors, at this step, try the following, in order:
 
-* Issue `vagrant provision` command.
+* Issue the `vagrant provision` command.
 * Check if this is an obvious error (to you) and correct it.
 * Destroy the machine (via Virtualbox UI) and try again once.
 * If all else fails - panic and ask for help.
 
-When script completes successfully, you will have a fully functional *upstream* devstack, running `eucalyptus.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack)
+When the script completes successfully, you will have a fully functional *upstream* devstack, running `eucalyptus.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack))
 
 ## Switching to solutions fork
 
