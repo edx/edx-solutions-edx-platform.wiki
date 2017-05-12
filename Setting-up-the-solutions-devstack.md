@@ -62,7 +62,7 @@ paver install_prereqs
 
 ## Configuring environment
 
-We also have to turn on some features in the lms.env.json file before re-generating the database
+We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database
 
 ```
         "API": true,
