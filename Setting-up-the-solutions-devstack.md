@@ -72,7 +72,7 @@ We also have to turn on some features in the /edx/app/edxapp/lms.env.json file b
         "ENABLE_XBLOCK_VIEW_ENDPOINT": true,
 ```
 
-Next, update the ``MODULESTORE`` entry in lms.auth.json and cms.auth.json. It looks like this:
+Next, update the ``MODULESTORE`` entry in /edx/app/edxapp/lms.auth.json and /edx/app/edxapp/cms.auth.json. It looks like this:
 
 ```
     "MODULESTORE": {
