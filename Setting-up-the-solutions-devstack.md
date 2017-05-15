@@ -60,6 +60,13 @@ git clean -fx
 paver install_prereqs
 ```
 
+You might want (and most certainly will at some point) to install additional packages or different versions of existing packages into virtualenv. However, commands used to run LMS/Studio (`paver devstack lms`) check dependencies hash the firsst thing and reinstall everything if hash does not match the one generated after last `paver install_prereqs`. To avoid that, make sure you're running it with `NO_PREREQ_INSTALL=1`; the easiest way to ensure that is to add it to ~/.bashrc:
+
+
+```bash
+export NO_PREREQ_INSTALL=1
+```
+
 ## Configuring environment
 
 We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database
@@ -132,6 +139,6 @@ paver devstack lms
 Verify it actually works:
 
 
-1. Open localhost:8000 in browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the moment of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5` + make sure we're still on Django 1.8 (`pip freeze | grep Django`)
+1. Open localhost:8000 in browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the moment of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5`, than make sure we're still on Django 1.8 (`pip freeze | grep Django`) and `NO_PREREQ_INSTALL` is set to 1 when you run LMS/Studio.
 1. Log in as staff
 1. Navigate to dashboard. If it crashes with "column auth_userprofile.title not found" - please make sure you've reapplied `student` app migrations from the beginning, as instructed in "Database migration" section, step 4.
