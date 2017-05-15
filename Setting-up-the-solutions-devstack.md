@@ -132,8 +132,6 @@ paver devstack lms
 Verify it actually works:
 
 
-1. Open localhost:8000 in browser
-1.1. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the moment of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5` + make sure we're still on Django 1.8 (`pip freeze | grep Django`)
+1. Open localhost:8000 in browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the moment of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5` + make sure we're still on Django 1.8 (`pip freeze | grep Django`)
 1. Log in as staff
-1. Navigate to dashboard
-1.1. If it crashes with "column auth_userprofile.title not found" - please make sure you've reapplied `student` app migrations from the beginning, as instructed in "Database migration" section, step 4.
+1. Navigate to dashboard. If it crashes with "column auth_userprofile.title not found" - please make sure you've reapplied `student` app migrations from the beginning, as instructed in "Database migration" section, step 4.
