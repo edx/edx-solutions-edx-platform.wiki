@@ -1,10 +1,10 @@
 ## Initial machine provisioning
 
-Follow the instructions about prerequisites at the [Installing Open edX Devstack Readthedocs page](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/install_devstack.html#install-devstack), except:
+Follow the instructions about prerequisites at the [Installing Open edX Devstack Read the Docs page](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/install_devstack.html#install-devstack), except:
 
-* If your OS uses systemd `sudo nfsd status` should be `sudo service nfs-server status` (at least on Ubuntu).
-* When instructed to set `$OPENEDX_RELEASE` variable, set it to `open-release/eucalyptus.master` instead. At the moment of writing readthedocs uses more conservative `open-release/eucalyptus.1`, but they shouldn't differ dramatically; although this certainly will change in the future, where docs are updated to Ficus and next "tree" releases.
-* When creating a base directory (`mkdir devstack`) you might want to give it a different name, i.e. `solutions`
+* If your OS uses `systemd`, `sudo nfsd status` should be `sudo service nfs-server status` (at least on Ubuntu).
+* When instructed to set `OPENEDX_RELEASE` variable, set it to `open-release/eucalyptus.master`. At the time of writing the documentation references the more conservative `open-release/eucalyptus.1` release, but these versions shouldn't differ dramatically. Although this certainly will change in the future, when docs are updated to Ficus and later "tree" releases.
+* When creating a base directory (`mkdir devstack`) you might want to give it a different name, i.e. `solutions`.
 
 Run the `bash install_stack.sh devstack` and wait for it to complete - it should take more than an hour. In case of any errors, at this step, try the following, in order:
 
@@ -13,22 +13,22 @@ Run the `bash install_stack.sh devstack` and wait for it to complete - it should
 * Destroy the machine (via Virtualbox UI) and try again once.
 * If all else fails - panic and ask for help.
 
-When the script completes successfully, you will have a fully functional *upstream* devstack, running `eucalyptus.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack))
+When the script completes successfully, you will have a fully functional *upstream* devstack, running `eucalyptus.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack)).
 
 ## Switching to solutions fork
 
-In order to simplify your life a bit, you might want to edit Vagrantfile to pin `OPENEDX_RELEASE` to the version you've used - in `Vagrantfile` and change this line:
+In order to simplify your life a bit, you might want to edit your `Vagrantfile` to pin the release to the version you specified when setting `OPENEDX_RELEASE` earlier - change this line in your `Vagrantfile`:
 
     rel = ENV['OPENEDX_RELEASE']
 
-...to:
+... to:
 
     rel = "open-release/eucalyptus.master"
 
-Next, checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making 'origin' point to edx-solutions and have 'upstream' point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
+Next, checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making `origin` point to edx-solutions/edx-platform and having `upstream` point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
 
 ```
-cd ~/solutions/edx-platform  # for example, in case your Devstack is built in ~/devstack, otherwise, change this path
+cd ~/solutions/edx-platform  # For example, in case your Devstack is built in ~/solutions; otherwise, change this path
 git remote add solutions https://github.com/edx-solutions/edx-platform.git
 git remote rename origin upstream
 git remote rename solutions origin
@@ -39,7 +39,7 @@ git checkout -b master origin/master
 We also use a forked version of the cs_comment_client repo. To use that, in your host:
 
 ```
-cd ~/devstack/cs_comments_service # For example, in case your Devstack is built in ~/devstack, otherwise, change this path
+cd ~/solutions/cs_comments_service # For example, in case your Devstack is built in ~/solutions; otherwise, change this path
 git remote add solutions https://github.com/edx-solutions/cs_comments_service.git
 git remote rename origin upstream
 git remote rename solutions origin
@@ -53,14 +53,14 @@ git checkout origin/master -b master
 
 Next, `vagrant ssh` into the Vagrant box, then we have to update the Python dependencies. As the vagrant user, run:
 ```
-sudo su edxapp	#make sure prompt reads ~/edx-platform
+sudo su edxapp	# Make sure prompt reads ~/edx-platform
 unset NO_PREREQ_INSTALL
 # Clean out all files which aren't tracked by git, like old precompiled python files and some generated CSS.
 git clean -fx
 paver install_prereqs
 ```
 
-You might want (and most certainly will at some point) to install additional packages or different versions of existing packages into virtualenv. However, commands used to run LMS/Studio (`paver devstack lms`) check dependencies hash the firsst thing and reinstall everything if hash does not match the one generated after last `paver install_prereqs`. To avoid that, make sure you're running it with `NO_PREREQ_INSTALL=1`; the easiest way to ensure that is to add it to ~/.bashrc:
+You might want to (and most certainly will at some point) install additional packages or different versions of existing packages into virtualenv. However, commands used to run LMS/Studio (`paver devstack lms`) check dependencies hash first thing and reinstall everything if hash does not match the one generated after last `paver install_prereqs`. To avoid that, make sure you're running it with `NO_PREREQ_INSTALL=1`; the easiest way to ensure that is to add it to ~/.bashrc:
 
 
 ```bash
@@ -69,7 +69,7 @@ export NO_PREREQ_INSTALL=1
 
 ## Configuring environment
 
-We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database
+We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database.
 
 ```
         "API": true,
@@ -106,14 +106,14 @@ Next, update the ``MODULESTORE`` entry in /edx/app/edxapp/lms.auth.json and /edx
     }, 
 ```
 
-Just swap items in `stores` list, so that the one with **"NAME": "draft"** is on top. Please make sure to do that both in `lms.auth.json` and `cms.auth.json` - omitting this change to `cms.auth.json` is a common caveat.
+Just swap the items in the `stores` list, so that the one with **"NAME": "draft"** is on top. Please make sure to do that both in `lms.auth.json` and `cms.auth.json` - omitting this change for `cms.auth.json` is a common mistake.
 
 This is required because currently the solutions platform is not tested with Split and is known to have trouble with it.
 
 ## Database migration
 
 We will now need to update the DB to include these applications and the custom fields we've added to other apps.
-Unfortunately, base VM box have some discrepancies in migrations actually applied to the DB and migrations *registered* with migration engine, so we'll have to fake them:
+Unfortunately, the base VM box has some discrepancies in migrations actually applied to the DB and migrations *registered* with migration engine, so we'll have to fake them:
 
 1. Fake course_groups 0002: `./manage.py lms migrate course_groups 0002 --settings=devstack --fake`
 2. Fake course_structures 0002: `./manage.py lms migrate course_structures 0002 --settings=devstack --fake`
@@ -139,6 +139,6 @@ paver devstack lms
 Verify it actually works:
 
 
-1. Open localhost:8000 in browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the moment of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5`, than make sure we're still on Django 1.8 (`pip freeze | grep Django`) and `NO_PREREQ_INSTALL` is set to 1 when you run LMS/Studio.
-1. Log in as staff
+1. Open localhost:8000 in browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the time of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5`, then make sure we're still on Django 1.8 (`pip freeze | grep Django`) and `NO_PREREQ_INSTALL` is set to `1` when you run LMS/Studio.
+1. Log in as staff.
 1. Navigate to dashboard. If it crashes with "column auth_userprofile.title not found" - please make sure you've reapplied `student` app migrations from the beginning, as instructed in "Database migration" section, step 4.
