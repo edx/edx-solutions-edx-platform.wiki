@@ -115,11 +115,8 @@ This is required because currently the solutions platform is not tested with Spl
 We will now need to update the DB to include these applications and the custom fields we've added to other apps.
 Unfortunately, the base VM box has some discrepancies in migrations actually applied to the DB and migrations *registered* with migration engine, so we'll have to fake them:
 
-1. Fake course_groups 0002: `./manage.py lms migrate course_groups 0002 --settings=devstack --fake`
-2. Fake course_structures 0002: `./manage.py lms migrate course_structures 0002 --settings=devstack --fake`
-3. Fake teams 0002: `./manage.py lms migrate teams 0002 --settings=devstack --fake`
-4. Unapply student migrations `./manage.py lms migrate student zero --settings=devstack` - solutions fork added a couple of fields as way back as migration 0001, but base VM box have those migration applied without those fields. (note for the next rebase: updating upstream migration code isn't a good idea).
-5. Finally, migrate everything with `./manage.py lms migrate --settings=devstack`
+1. Unapply student migrations `./manage.py lms migrate student zero --settings=devstack` - solutions fork added a couple of fields as way back as migration 0001, but base VM box have those migration applied without those fields. (note for the next rebase: updating upstream migration code isn't a good idea).
+2. Finally, migrate everything with `./manage.py lms migrate --settings=devstack`
 
 # Verifying the setup
 
