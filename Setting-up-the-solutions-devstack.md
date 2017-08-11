@@ -1,19 +1,16 @@
 ## Initial machine provisioning
 
-Follow the instructions about prerequisites at the [Installing Open edX Devstack Read the Docs page](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/install_devstack.html#install-devstack), except:
+1. Install Vagrant (`brew cask install virtualbox && brew cask install vagrant` or `sudo apt-get install virtualbox vagrant`)
+1. Optional: [Install a normal edX master devbox](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/install_devstack.html#install-devstack) - make sure you know how to do this.
+1. Create a folder for your solutions devstack. The following structure is recommended:  
+   `devstack/`  (optional upstream devstack - contains Vagrantfile, edx-platform, etc.)  
+   `devstack-solutions/`  (this will be the new devstack - will contain Vagrantfile, edx-platform, etc.)  
+   `src/`  (directory where XBlocks can be installed and shared by both devstacks)  
 
-* If your OS uses `systemd`, `sudo nfsd status` should be `sudo service nfs-server status` (at least on Ubuntu).
-* When instructed to set `OPENEDX_RELEASE` variable, set it to `open-release/eucalyptus.master`. At the time of writing the documentation references the more conservative `open-release/eucalyptus.1` release, but these versions shouldn't differ dramatically. Although this certainly will change in the future, when docs are updated to Ficus and later "tree" releases.
-* When creating a base directory (`mkdir devstack`) you might want to give it a different name, i.e. `solutions`.
+4. Download [this Vagrantfile](https://gist.github.com/bradenmacdonald/8a6ad6bbf7cafb8b8f59c7fceb3dc500) and save it into the `devstack-solutions` folder.
+5. Open a terminal in the `devstack-solutions` folder and run the command `vagrant up`. If any error occurs, fix it an then run `vagrant provision` to resume the setup.
 
-Run the `bash install_stack.sh devstack` and wait for it to complete - it should take more than an hour. In case of any errors, at this step, try the following, in order:
-
-* Issue the `vagrant provision` command.
-* Check if this is an obvious error (to you) and correct it.
-* Destroy the machine (via Virtualbox UI) and try again once.
-* If all else fails - panic and ask for help.
-
-When the script completes successfully, you will have a fully functional *upstream* devstack, running `eucalyptus.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack)).
+When the script completes successfully, you will have a fully functional *upstream* devstack, running `ficus.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack)).
 
 ## Switching to solutions fork
 
@@ -136,6 +133,6 @@ paver devstack lms
 Verify it actually works:
 
 
-1. Open localhost:8000 in browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the time of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5`, then make sure we're still on Django 1.8 (`pip freeze | grep Django`) and `NO_PREREQ_INSTALL` is set to `1` when you run LMS/Studio.
+1. Open http://localhost:8000/ in your favorite browser. If it crashes right away with `process() takes exactly 3 arguments (2 given)` there's a problem with `django-debug-toolbar` version used (at the time of writing 1.3.2). Upgrade to 1.5 with `pip install django-debug-toolbar==1.5`, then make sure we're still on Django 1.8 (`pip freeze | grep Django`) and `NO_PREREQ_INSTALL` is set to `1` when you run LMS/Studio.
 1. Log in as staff.
 1. Navigate to dashboard. If it crashes with "column auth_userprofile.title not found" - please make sure you've reapplied `student` app migrations from the beginning, as instructed in "Database migration" section, step 4.
