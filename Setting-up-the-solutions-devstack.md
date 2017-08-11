@@ -14,15 +14,7 @@ When the script completes successfully, you will have a fully functional *upstre
 
 ## Switching to solutions fork
 
-In order to simplify your life a bit, you might want to edit your `Vagrantfile` to pin the release to the version you specified when setting `OPENEDX_RELEASE` earlier - change this line in your `Vagrantfile`:
-
-    rel = ENV['OPENEDX_RELEASE']
-
-... to:
-
-    rel = "open-release/eucalyptus.master"
-
-Next, checkout solutions in your edx-platform repo. If you want to support multiple remotes, we recommend making `origin` point to edx-solutions/edx-platform and having `upstream` point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
+Next, checkout the solutions fork of edx-platform into your edx-platform repo. If you want to support multiple remotes, we recommend making `origin` point to edx-solutions/edx-platform and having `upstream` point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
 
 ```
 cd ~/solutions/edx-platform  # For example, in case your Devstack is built in ~/solutions; otherwise, change this path
