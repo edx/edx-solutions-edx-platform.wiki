@@ -59,7 +59,7 @@ export NO_PREREQ_INSTALL=1
 
 ## Configuring environment
 
-We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database.
+We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database. Add these entries within the `FEATURES` section of `lms.env.json`:
 
 ```
         "API": true,
