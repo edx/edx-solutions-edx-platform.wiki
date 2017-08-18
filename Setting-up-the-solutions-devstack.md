@@ -62,11 +62,15 @@ export NO_PREREQ_INSTALL=1
 We also have to turn on some features in the /edx/app/edxapp/lms.env.json file before re-generating the database. Add these entries within the `FEATURES` section of `lms.env.json`:
 
 ```
+    "FEATURES": {
+        ...
         "API": true,
         "MARK_PROGRESS_ON_GRADING_EVENT": true,
         "SIGNAL_ON_SCORE_CHANGED": true,
         "ORGANIZATIONS_APP": true,
         "ENABLE_XBLOCK_VIEW_ENDPOINT": true,
+        "ENABLE_NOTIFICATIONS": true
+    },
 ```
 
 Next, update the ``MODULESTORE`` entry in /edx/app/edxapp/lms.auth.json and /edx/app/edxapp/cms.auth.json. It looks like this:
