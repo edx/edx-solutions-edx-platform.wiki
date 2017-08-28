@@ -23,6 +23,7 @@ git remote add solutions https://github.com/edx-solutions/edx-platform.git
 git remote rename origin upstream
 git remote rename solutions origin
 git fetch origin
+git branch -d master
 git checkout -b master origin/master
 ```
 
