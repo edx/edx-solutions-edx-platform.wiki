@@ -64,7 +64,7 @@ We also have to turn on some features in the /edx/app/edxapp/lms.env.json file b
 ```
     "FEATURES": {
         ...
-        "API": true,
+        "EDX_SOLUTIONS_API": true,
         "MARK_PROGRESS_ON_GRADING_EVENT": true,
         "SIGNAL_ON_SCORE_CHANGED": true,
         "ORGANIZATIONS_APP": true,
