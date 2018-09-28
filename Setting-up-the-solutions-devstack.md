@@ -10,8 +10,10 @@
 4. Download [this Vagrantfile](https://gist.github.com/bradenmacdonald/8a6ad6bbf7cafb8b8f59c7fceb3dc500) and save it into the `devstack-solutions` folder.
 5. Open a terminal in the `devstack-solutions` folder and run the command `vagrant up`. If any error occurs, fix it an then run `vagrant provision` to resume the setup.
    * For example, if you encounter a long error message containing `Permission denied: '/edx/app/edx_ansible/venvs/edx_ansible/lib/python2.7/site-packages/bson/__init__.py`, then run `vagrant ssh`, `sudo su`, `source /edx/app/edx_ansible/venvs/edx_ansible/bin/activate`, `pip uninstall pymongo`, then on your host run `vagrant provision`.
+   * If you encounter error with `apt-get update` ran by playbook, then run `vagrant ssh`, `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 69464050`, then on your host run `vagrant provision`.
+   * If you use Arch Linux, make sure to enable v3 and UDP support (as described [here](https://wiki.archlinux.org/index.php/Vagrant#Mounting_NFS_shared_folders:_mount.nfs:_requested_NFS_version_or_transport_protocol_is_not_supported)).
 
-When the script completes successfully, you will have a fully functional *upstream* devstack, running `ginkgo.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/start_devstack.html#starting-the-open-edx-developer-stack)).
+When the script completes successfully, you will have a fully functional *upstream* devstack, running `ginkgo.master` release. You might want to spin it up and make sure LMS and Studio works as expected (see [instructions on running devstack](https://openedx.atlassian.net/wiki/spaces/OpenOPS/pages/60227787/Running+Vagrant-based+Devstack)).
 
 ## Switching to solutions fork
 
