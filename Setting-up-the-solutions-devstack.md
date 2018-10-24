@@ -21,15 +21,13 @@ When the script completes successfully, you will have a fully functional *upstre
 
 Next, checkout the solutions fork of edx-platform into your edx-platform repo. If you want to support multiple remotes, we recommend making `origin` point to edx-solutions/edx-platform and having `upstream` point to edx/edx-platform. To do so, on your host, change the directories to where devstack checked out edx/edx-platform.
 
-If the creation of the new master branch is disrupted because a branch named master already exists, use a different branch name. For example, instead of 'git checkout -b master origin/master', you may use 'git checkout -b solutions_master origin/master'.
-
 ```
 cd ~/solutions/edx-platform  # For example, in case your Devstack is built in ~/solutions; otherwise, change this path
 git remote add solutions https://github.com/edx-solutions/edx-platform.git
 git remote rename origin upstream
 git remote rename solutions origin
 git fetch origin
-git checkout -b master origin/master
+git checkout -b solutions_master origin/master
 ```
 
 We also use a forked version of the cs_comment_client repo. To use that, in your host:
@@ -40,7 +38,7 @@ git remote add solutions https://github.com/edx-solutions/cs_comments_service.gi
 git remote rename origin upstream
 git remote rename solutions origin
 git fetch origin
-git checkout origin/master -b master
+git checkout origin/master -b solutions_master
 ```
 
 [solutions-comment]: https://github.com/edx-solutions/cs_comments_service
