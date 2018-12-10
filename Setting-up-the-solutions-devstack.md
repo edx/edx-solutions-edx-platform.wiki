@@ -1,7 +1,6 @@
 ## Initial machine provisioning
 
 1. Install Vagrant (`brew cask install virtualbox && brew cask install vagrant` or `sudo apt-get install virtualbox vagrant`)
-1. Optional: [Install a normal edX master devbox](http://edx.readthedocs.io/projects/edx-installing-configuring-and-running/en/latest/installation/devstack/install_devstack.html#install-devstack) - make sure you know how to do this.
 1. Create a folder for your solutions devstack. The following structure is recommended:  
    `devstack/`  (optional upstream devstack - contains Vagrantfile, edx-platform, etc.)  
    `devstack-solutions/`  (this will be the new devstack - will contain Vagrantfile, edx-platform, etc.)  
