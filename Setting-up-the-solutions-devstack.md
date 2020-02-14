@@ -1,16 +1,24 @@
 ## Initial machine provisioning
 
-1. Install Vagrant (`brew cask install virtualbox && brew cask install vagrant` or `sudo apt-get install virtualbox vagrant`)
+1. Install Vagrant (`brew cask install virtualbox && brew cask install vagrant` on MacOS or `sudo apt-get install virtualbox vagrant` on Ubuntu)
+1. Make sure that Intel virtualization is enabled in your BIOS / UEFI firmware.
+1. Install the nfs server package (`sudo apt-get install nfs-kernel-server` in Ubuntu). 
 1. Create a folder for your solutions devstack. The following structure is recommended:  
    `devstack/`  (optional upstream devstack - contains Vagrantfile, edx-platform, etc.)  
    `devstack-solutions/`  (this will be the new devstack - will contain Vagrantfile, edx-platform, etc.)  
    `src/`  (directory where XBlocks can be installed and shared by both devstacks)  
 
-4. Download [this Vagrantfile](https://gist.github.com/bradenmacdonald/8a6ad6bbf7cafb8b8f59c7fceb3dc500) and save it into the `devstack-solutions` folder.
-5. Open a terminal in the `devstack-solutions` folder and run the command `vagrant up`. If any error occurs, fix it an then run `vagrant provision` to resume the setup.
-   * For example, if you encounter a long error message containing `Permission denied: '/edx/app/edx_ansible/venvs/edx_ansible/lib/python2.7/site-packages/bson/__init__.py`, then run `vagrant ssh`, `sudo su`, `source /edx/app/edx_ansible/venvs/edx_ansible/bin/activate`, `pip uninstall pymongo`, then on your host run `vagrant provision`.
-   * If you encounter an error with `apt-get update` ran by playbook, then run `vagrant ssh`, `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 69464050`, `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys DC62814E`, then on your host run `vagrant provision`.
-   * If you encounter an error message containing `fatal: Not a git repository (or any parent up to mount point /edx/app/ecommerce)`, then on your host run `git clone https://github.com/edx/ecommerce.git` in the same directory as the `Vagrantfile`, then run `vagrant provision`.
+1. Download [this Vagrantfile](https://gist.github.com/bradenmacdonald/8a6ad6bbf7cafb8b8f59c7fceb3dc500) and save it into the `devstack-solutions` folder.
+1. Open a terminal in the `devstack-solutions` folder and run the command `vagrant up`. It will fail. You will have to fix the the error and run `vagrant provision` to resume the setup until it works. Below there are some actions which must be performed so that the setup work:
+   * Update expired APT repositories GPG keys. 
+    * run `vagrant ssh'
+    * run `for K in $(apt-key list | grep expired | cut -d'/' -f2 | cut -d' ' -f1); do sudo apt-key adv --recv-keys --keyserver keys.gnupg.net $K; done`
+    * run `curl -L https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey | sudo apt-key add -`
+   * Delete APT repositories which do not exist anymore
+    * sudo `rm -f /etc/apt/sources.list.d/downloads_distro_mongodb_org_repo_ubuntu_upstart.list`
+    * sudo `rm -f /etc/apt/sources.list.d/google-chrome.list`
+   * Error: `Permission denied: '/edx/app/edx_ansible/venvs/edx_ansible/lib/python2.7/site-packages/bson/__init__.py`. Solution: run `vagrant ssh`, `sudo su`, `source /edx/app/edx_ansible/venvs/edx_ansible/bin/activate`, `pip uninstall pymongo`
+   * Error: `fatal: Not a git repository (or any parent up to mount point /edx/app/ecommerce)`. Solution: on  host, run `git clone https://github.com/edx/ecommerce.git` in the same directory as the `Vagrantfile`, then run `vagrant provision`.
    * If you use Arch Linux, make sure to enable v3 and UDP support for NFS (as described [here]
 
 (https://wiki.archlinux.org/index.php/Vagrant#Mounting_NFS_shared_folders:_mount.nfs:_requested_NFS_version_or_transport_protocol_is_not_supported)).
