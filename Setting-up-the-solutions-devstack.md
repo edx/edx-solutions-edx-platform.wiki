@@ -9,7 +9,7 @@
    `src/`  (directory where XBlocks can be installed and shared by both devstacks)  
 
 1. Download [this Vagrantfile](https://gist.github.com/bradenmacdonald/8a6ad6bbf7cafb8b8f59c7fceb3dc500) and save it into the `devstack-solutions` folder.
-1. Open a terminal in the `devstack-solutions` folder and run the command `vagrant up`. It will fail. You will have to fix the the error and run `vagrant provision` to resume the setup until it works. Below there are some actions which must be performed so that the setup work:
+1. Open a terminal in the `devstack-solutions` folder and run the command `vagrant up`. It will fail. Some of the reasons for failures, and the fixes are listed below. You may need to run `vagrant provision` multiple times to resume the setup until it works. Below there are some actions which must be performed so that the setup work:
    * Update expired APT repositories GPG keys. 
      * run `vagrant ssh'
      * run `for K in $(apt-key list | grep expired | cut -d'/' -f2 | cut -d' ' -f1); do sudo apt-key adv --recv-keys --keyserver keys.gnupg.net $K; done`
